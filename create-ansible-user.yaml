@@ -1,9 +1,10 @@
-- name: Create IAM User
+- name: Create a user in AAP
   hosts: localhost
   connection: local
   gather_facts: false
   tasks:
-    - name: Create IAM user via AWS API
-      amazon.aws.iam_user:
-        name: "new_iam_admin"
-        state: present
+    - name: Create user via collection
+      ansible.controller.user:
+        username: "new_user"
+        password: "securepassword"
+        # ... other params
