@@ -1,10 +1,19 @@
-- name: Create a user in AAP
+---
+- name: Create a new user in Automation Controller
   hosts: localhost
   connection: local
   gather_facts: false
+  
+  # Note: No vars section needed for credentials anymore!
+
   tasks:
-    - name: Create user via collection
+    - name: Create the user account via API
       ansible.controller.user:
-        username: "new_user"
-        password: "securepassword"
-        # ... other params
+        # These fields will now pull from the Credential automatically
+        username: "jdoe_dev"
+        password: "TemporaryPassword123!"
+        email: "jdoe@example.com"
+        firstname: "John"
+        lastname: "Doe"
+        state: present
+        superuser: false
