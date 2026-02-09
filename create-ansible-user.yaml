@@ -13,7 +13,7 @@
         username: "jdoe_dev"
         password: "TemporaryPassword123!"
         email: "jdoe@example.com"
-        firstname: "John"
-        lastname: "Doe"
+        first_name: "John"
+        last_name: "Doe"
         state: present
         superuser: false
