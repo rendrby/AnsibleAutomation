@@ -1,0 +1,9 @@
+- name: Create IAM User
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Create IAM user via AWS API
+      amazon.aws.iam_user:
+        name: "new_iam_admin"
+        state: present
